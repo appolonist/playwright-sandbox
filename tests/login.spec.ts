@@ -21,4 +21,25 @@ test.describe('Verify login', () => {
     // Assert
     expect(title).toContain('Welcome');
   });
+
+  test('reject login with incorrect password @GAD_R02_01', async ({ page }) => {
+    // Arrange
+    const userEmail = testUser1.userEmail;
+    const userPassword = 'incorrectPassword';
+    const loginPage = new LoginPage(page);
+
+    // Act
+    await loginPage.goto();
+    await loginPage.login(userEmail, userPassword);
+
+    const welcomePage = new WelcomePage(page);
+    await welcomePage.waitForLoadState();
+
+    // Assert
+    await expect
+      .soft(loginPage.loginError)
+      .toHaveText('Invalid username or password');
+    const title = await welcomePage.title();
+    expect.soft(title).toContain('Login');
+  });
 });
