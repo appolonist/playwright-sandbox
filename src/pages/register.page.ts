@@ -11,6 +11,7 @@ export class RegisterPage extends BasePage {
   registerButton: Locator;
 
   alertPopup: Locator;
+  emailErrorText: Locator;
 
   constructor(page: Page) {
     super(page);
@@ -20,6 +21,7 @@ export class RegisterPage extends BasePage {
     this.userEmailInput = this.page.getByTestId('email-input');
     this.userPasswordInput = this.page.getByTestId('password-input');
     this.registerButton = this.page.getByTestId('register-button');
+    this.emailErrorText = this.page.locator('#octavalidate_email');
 
     this.alertPopup = this.page.getByTestId('alert-popup');
   }
