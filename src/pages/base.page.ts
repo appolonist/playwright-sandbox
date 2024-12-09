@@ -10,7 +10,7 @@ export class BasePage {
   async waitForLoadState(): Promise<void> {
     await this.page.waitForLoadState();
   }
-  async title(): Promise<string> {
+  async getTitle(): Promise<string> {
     return this.page.title();
   }
   async waitForPageToLoadUrl(): Promise<void> {

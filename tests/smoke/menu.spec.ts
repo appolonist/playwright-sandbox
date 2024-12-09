@@ -15,7 +15,7 @@ test.describe('Verify menu main buttons', () => {
     await articlesPage.mainMenu.commentsButton.click();
     const commentsPage = new CommentsPage(page);
     await commentsPage.waitForLoadState();
-    const title = await commentsPage.title();
+    const title = await commentsPage.getTitle();
 
     // Assert
     expect(title).toContain('Comments');
@@ -32,7 +32,7 @@ test.describe('Verify menu main buttons', () => {
     await commentsPage.mainMenu.articlesButton.click();
     const articlesPage = new ArticlesPage(page);
     await articlesPage.waitForLoadState();
-    const title = await articlesPage.title();
+    const title = await articlesPage.getTitle();
 
     // Assert
     expect(title).toContain('Articles');
@@ -48,7 +48,7 @@ test.describe('Verify menu main buttons', () => {
     await articlesPage.mainMenu.homePage.click();
     const homePage = new HomePage(page);
     await homePage.waitForLoadState();
-    const title = await homePage.title();
+    const title = await homePage.getTitle();
 
     // Assert
     expect(title).toContain('GAD');

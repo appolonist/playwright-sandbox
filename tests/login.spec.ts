@@ -15,7 +15,7 @@ test.describe('Verify login', () => {
 
     const welcomePage = new WelcomePage(page);
     await welcomePage.waitForLoadState();
-    const title = await welcomePage.title();
+    const title = await welcomePage.getTitle();
 
     // Assert
     expect(title).toContain('Welcome');
@@ -40,7 +40,7 @@ test.describe('Verify login', () => {
     await expect
       .soft(loginPage.loginError)
       .toHaveText('Invalid username or password');
-    const title = await welcomePage.title();
+    const title = await welcomePage.getTitle();
     expect.soft(title).toContain('Login');
   });
 });
