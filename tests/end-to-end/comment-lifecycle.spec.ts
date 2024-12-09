@@ -8,6 +8,7 @@ import { LoginPage } from '../../src/pages/login.page';
 import { testUser1 } from '../../src/test-data/user.data';
 import { AddArticleView } from '../../src/views/add-article.view';
 import { AddCommentView } from '../../src/views/add-comment.view';
+import { EditCommentView } from '../../src/views/edit-comment.view';
 import { expect, test } from '@playwright/test';
 
 test.describe('Create, verify and delete comment', () => {
@@ -18,6 +19,7 @@ test.describe('Create, verify and delete comment', () => {
 
   let addArticleView: AddArticleView;
   let addCommentView: AddCommentView;
+  let editCommentView: EditCommentView;
 
   let articleData: AddArticleModel;
 
@@ -29,6 +31,7 @@ test.describe('Create, verify and delete comment', () => {
 
     addArticleView = new AddArticleView(page);
     addCommentView = new AddCommentView(page);
+    editCommentView = new EditCommentView(page);
 
     articleData = prepareRandomArticle();
 
@@ -44,14 +47,14 @@ test.describe('Create, verify and delete comment', () => {
     // Arrange
     const expectedAddCommentHeader = 'Add New Comment';
     const expectedCommentCreatedPopup = 'Comment was created';
+    const expectedCommentUpdatedPopup = 'Comment was updated';
     const newCommentData = prepareRandomComment();
     // Act
     await articlePage.addCommentButton.click();
     await expect(addCommentView.addNewHeader).toHaveText(
       expectedAddCommentHeader,
     );
-    await addCommentView.bodyInput.fill(newCommentData.body);
-    await addCommentView.saveButton.click();
+    await addCommentView.createComment(newCommentData);
 
     // Assert
     await expect(articlePage.alertPopup).toHaveText(
@@ -67,5 +70,21 @@ test.describe('Create, verify and delete comment', () => {
     await articleComment.link.click();
     // Assert
     await expect(commentPage.commentBody).toHaveText(newCommentData.body);
+
+    // Edit comment
+    // Act
+    const editCommentData = prepareRandomComment();
+    await commentPage.editButton.click();
+    await editCommentView.updateComment(editCommentData);
+    await expect(commentPage.commentBody).toHaveText(editCommentData.body);
+    await expect(commentPage.alertPopup).toHaveText(
+      expectedCommentUpdatedPopup,
+    );
+    await commentPage.returnLink.click();
+    const updatedArticleComment = articlePage.getArticleComment(
+      editCommentData.body,
+    );
+
+    await expect(updatedArticleComment.body).toHaveText(editCommentData.body);
   });
 });
