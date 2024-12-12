@@ -12,9 +12,7 @@ test.describe('Verify login', () => {
 
     // Act
     await loginPage.goto();
-    await loginPage.login(testUser1);
-
-    const welcomePage = new WelcomePage(page);
+    const welcomePage = await loginPage.login(testUser1);
     await welcomePage.waitForLoadState();
     const title = await welcomePage.getTitle();
 
