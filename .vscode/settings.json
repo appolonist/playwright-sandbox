@@ -4,5 +4,6 @@
   "cSpell.words": ["trivago"],
   "editor.codeActionsOnSave": {
     "source.orzanizeImports": "explicit"
-  }
+  },
+  "typescript.preferences.importModuleSpecifier": "non-relative"
 }
