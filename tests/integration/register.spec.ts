@@ -1,6 +1,5 @@
 import { prepareRandomUser } from '@_src/factories/user.factory';
 import { RegisterUserModel } from '@_src/models/user.model';
-import { LoginPage } from '@_src/pages/login.page';
 import { RegisterPage } from '@_src/pages/register.page';
 import { expect, test } from '@playwright/test';
 
@@ -14,21 +13,18 @@ test.describe('Verify register', () => {
     await registerPage.goto();
   });
 
-  test('register with correct data and login @GAD-R03-01 @GAD-R03-02 @GAD-R03-03', async ({
-    page,
-  }) => {
+  test('register with correct data and login @GAD-R03-01 @GAD-R03-02 @GAD-R03-03', async () => {
     // Arrange
     const expectedAlertPopupText = 'User created';
-
-    const loginPage = new LoginPage(page);
+    const expectedLoginTitle = 'Login';
+    const expectedWelcomeTitle = 'Welcome';
 
     // Act
-    await registerPage.register(RegisterUserModelData);
+    const loginPage = await registerPage.register(RegisterUserModelData);
 
     // Assert
     await expect(registerPage.alertPopup).toHaveText(expectedAlertPopupText);
 
-    const expectedLoginTitle = 'Login';
     await loginPage.waitForPageToLoadUrl();
     const titleLogin = await loginPage.getTitle();
     expect.soft(titleLogin).toContain(expectedLoginTitle);
@@ -39,7 +35,6 @@ test.describe('Verify register', () => {
       userPassword: RegisterUserModelData.userPassword,
     });
 
-    const expectedWelcomeTitle = 'Welcome';
     const titleWelcome = await welcomePage.getTitle();
     expect(titleWelcome).toContain(expectedWelcomeTitle);
   });

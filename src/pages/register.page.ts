@@ -1,5 +1,6 @@
 import { RegisterUserModel } from '@_src/models/user.model';
 import { BasePage } from '@_src/pages/base.page';
+import { LoginPage } from '@_src/pages/login.page';
 import { Locator, Page } from '@playwright/test';
 
 export class RegisterPage extends BasePage {
@@ -26,11 +27,13 @@ export class RegisterPage extends BasePage {
     this.alertPopup = this.page.getByTestId('alert-popup');
   }
 
-  async register(RegisterUserModelData: RegisterUserModel): Promise<void> {
+  async register(RegisterUserModelData: RegisterUserModel): Promise<LoginPage> {
     await this.userFirstNameInput.fill(RegisterUserModelData.userFirstName);
     await this.userLastNameInput.fill(RegisterUserModelData.userLastName);
     await this.userEmailInput.fill(RegisterUserModelData.userEmail);
     await this.userPasswordInput.fill(RegisterUserModelData.userPassword);
     await this.registerButton.click();
+
+    return new LoginPage(this.page);
   }
 }
