@@ -4,10 +4,12 @@ import { HomePage } from '@_src/pages/home.page';
 import { LoginPage } from '@_src/pages/login.page';
 import { RegisterPage } from '@_src/pages/register.page';
 import { WelcomePage } from '@_src/pages/welcome.page';
+import { AddArticleView } from '@_src/views/add-article.view';
 import { test as baseTest } from '@playwright/test';
 
 interface Pages {
   articlesPage: ArticlesPage;
+  addArticleView: AddArticleView;
   commentsPage: CommentsPage;
   homePage: HomePage;
   loginPage: LoginPage;
@@ -20,6 +22,10 @@ export const pageObjectTest = baseTest.extend<Pages>({
     const articlesPage = new ArticlesPage(page);
     await articlesPage.goto();
     await use(articlesPage);
+  },
+  addArticleView: async ({ articlesPage }, use) => {
+    const addArticleView = await articlesPage.clickAddArticleButtonLogged();
+    await use(addArticleView);
   },
   commentsPage: async ({ page }, use) => {
     const commentsPage = new CommentsPage(page);
