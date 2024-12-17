@@ -3,6 +3,7 @@ import { CommentsPage } from '@_src/pages/comments.page';
 import { HomePage } from '@_src/pages/home.page';
 import { LoginPage } from '@_src/pages/login.page';
 import { RegisterPage } from '@_src/pages/register.page';
+import { WelcomePage } from '@_src/pages/welcome.page';
 import { test as baseTest } from '@playwright/test';
 
 interface Pages {
@@ -11,6 +12,7 @@ interface Pages {
   homePage: HomePage;
   loginPage: LoginPage;
   registerPage: RegisterPage;
+  welcomePage: WelcomePage;
 }
 
 export const pageObjectTest = baseTest.extend<Pages>({
@@ -38,5 +40,10 @@ export const pageObjectTest = baseTest.extend<Pages>({
     const registerPage = new RegisterPage(page);
     await registerPage.goto();
     await use(registerPage);
+  },
+  welcomePage: async ({ page }, use) => {
+    const welcomePage = new WelcomePage(page);
+    await welcomePage.goto();
+    await use(welcomePage);
   },
 });
