@@ -1,6 +1,6 @@
-import { RESPONSE_TIMEOUT } from '@_pw-config';
 import { prepareRandomArticle } from '@_src/factories/article.factory';
 import { expect, test } from '@_src/fixtures/merge.fixture';
+import { waitForResponse } from '@_src/utils/wait.util';
 
 test.describe('Verify articles', () => {
   test('reject creating article without title @GAD-R04-01 @logged', async ({
@@ -14,9 +14,7 @@ test.describe('Verify articles', () => {
     const articleData = prepareRandomArticle();
     articleData.title = '';
 
-    const responsePromise = page.waitForResponse('/api/articles', {
-      timeout: RESPONSE_TIMEOUT,
-    });
+    const responsePromise = waitForResponse(page, '/api/articles');
     // Act
     await addArticleView.createArticle(articleData);
     const response = await responsePromise;
