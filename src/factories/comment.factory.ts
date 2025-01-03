@@ -2,9 +2,9 @@ import { AddCommentModel } from '@_src/models/comment.model';
 import { faker } from '@faker-js/faker/locale/en';
 
 export function prepareRandomComment(
-  bodyParagraphs: number = 5,
+  bodySentences: number = 5,
 ): AddCommentModel {
-  const body = faker.lorem.paragraphs(bodyParagraphs);
+  const body = faker.lorem.sentences(bodySentences);
   const newComment: AddCommentModel = { body: body };
   return newComment;
 }
