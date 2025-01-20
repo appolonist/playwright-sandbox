@@ -1,7 +1,9 @@
-import { prepareRandomArticle } from '@_src/factories/article.factory';
 import { prepareRandomComment } from '@_src/factories/comment.factory';
 import { expect, test } from '@_src/fixtures/merge.fixture';
-import { getAuthorizationHeader } from '@_src/utils/api.util';
+import {
+  getAuthorizationHeader,
+  prepareArticlePayload,
+} from '@_src/utils/api.util';
 
 test.describe('Verify comments CRUD operations @crud @GAD-R08-04', () => {
   let articleId: number;
@@ -9,17 +11,9 @@ test.describe('Verify comments CRUD operations @crud @GAD-R08-04', () => {
 
   test.beforeAll('create an article', async ({ request }) => {
     headers = await getAuthorizationHeader(request);
-    // Create article
-    const articlesUrl = '/api/articles';
 
-    const randomArticleData = prepareRandomArticle();
-    const articleData = {
-      title: randomArticleData.title,
-      body: randomArticleData.body,
-      date: '2024-01-30T15:44:31Z',
-      image:
-        '.\\data\\images\\256\\tester-app_9f26eff6-2390-4460-8829-81a9cbe21751.jpg',
-    };
+    const articlesUrl = '/api/articles';
+    const articleData = prepareArticlePayload();
 
     const responseArticle = await request.post(articlesUrl, {
       headers,
