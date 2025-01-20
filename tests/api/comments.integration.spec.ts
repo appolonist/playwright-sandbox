@@ -1,8 +1,8 @@
-import { prepareRandomComment } from '@_src/factories/comment.factory';
 import { expect, test } from '@_src/fixtures/merge.fixture';
 import {
   getAuthorizationHeader,
   prepareArticlePayload,
+  prepareCommentPayload,
 } from '@_src/utils/api.util';
 
 test.describe('Verify comments CRUD operations @crud @GAD-R08-04', () => {
@@ -31,12 +31,7 @@ test.describe('Verify comments CRUD operations @crud @GAD-R08-04', () => {
     const expectedStatusCode = 401;
     const commentsUrl = '/api/comments';
 
-    const randomCommentData = prepareRandomComment();
-    const commentData = {
-      article_id: articleId,
-      body: randomCommentData.body,
-      date: '2024-01-30T15:44:31Z',
-    };
+    const commentData = prepareCommentPayload(articleId);
 
     // Arrange
     const response = await request.post(commentsUrl, {
@@ -54,12 +49,7 @@ test.describe('Verify comments CRUD operations @crud @GAD-R08-04', () => {
     // Act
     const commentsUrl = '/api/comments';
 
-    const randomCommentData = prepareRandomComment();
-    const commentData = {
-      article_id: articleId,
-      body: randomCommentData.body,
-      date: '2024-01-30T15:44:31Z',
-    };
+    const commentData = prepareCommentPayload(articleId);
 
     // Arrange
     const response = await request.post(commentsUrl, {
