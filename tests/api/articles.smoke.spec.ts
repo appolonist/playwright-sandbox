@@ -17,14 +17,14 @@ test.describe('Verify articles API endpoint @smoke @GAD-R08-01', () => {
       request,
     }) => {
       // Arrange
-      const expectedMinArticleCount = 1;
+      const expectedMinArticlesCount = 1;
 
       // Act
       const response = await request.get(apiLinks.articlesUrl);
       const responseJson = await response.json();
       // Assert
       expect(responseJson.length).toBeGreaterThanOrEqual(
-        expectedMinArticleCount,
+        expectedMinArticlesCount,
       );
     });
     test('GET articles return article object @predefined_data', async ({
