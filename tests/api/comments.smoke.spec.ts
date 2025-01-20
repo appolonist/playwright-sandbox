@@ -1,4 +1,4 @@
-import { apiLinks } from '@_src/api/utils/api.util';
+import { apiUrls } from '@_src/api/utils/api.util';
 import { expect, test } from '@_src/ui/fixtures/merge.fixture';
 
 test.describe('Verify comments API endpoint @smoke @GAD-R08-02', () => {
@@ -8,7 +8,7 @@ test.describe('Verify comments API endpoint @smoke @GAD-R08-02', () => {
       const expectedStatusCode = 200;
 
       // Act
-      const response = await request.get(apiLinks.commentsUrl);
+      const response = await request.get(apiUrls.commentsUrl);
 
       // Assert
       expect(response.status()).toBe(expectedStatusCode);
@@ -21,7 +21,7 @@ test.describe('Verify comments API endpoint @smoke @GAD-R08-02', () => {
       const expectedMinCommentsCount = 1;
 
       // Act
-      const response = await request.get(apiLinks.commentsUrl);
+      const response = await request.get(apiUrls.commentsUrl);
       const responseJson = await response.json();
 
       // Assert
@@ -43,7 +43,7 @@ test.describe('Verify comments API endpoint @smoke @GAD-R08-02', () => {
       ];
 
       // Act
-      const response = await request.get(apiLinks.commentsUrl);
+      const response = await request.get(apiUrls.commentsUrl);
       const responseJson = await response.json();
       const comment = responseJson[0];
 
@@ -61,7 +61,7 @@ test.describe('Verify comments API endpoint @smoke @GAD-R08-02', () => {
   }) => {
     // Arrange
 
-    const response = await request.get(apiLinks.commentsUrl);
+    const response = await request.get(apiUrls.commentsUrl);
 
     await test.step('GET comments returns status code 200', async () => {
       const expectedStatusCode = 200;

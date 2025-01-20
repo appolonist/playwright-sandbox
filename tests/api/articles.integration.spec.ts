@@ -1,10 +1,8 @@
 import { prepareArticlePayload } from '@_src/api/factories/article-payload.api.factory';
-import {
-  ArticlePayload,
-  Headers,
-  apiLinks,
-  getAuthorizationHeader,
-} from '@_src/api/utils/api.util';
+import { getAuthorizationHeader } from '@_src/api/factories/authorization-header.api.factory';
+import { ArticlePayload } from '@_src/api/models/article.api.model';
+import { Headers } from '@_src/api/models/headers.api.model';
+import { apiUrls } from '@_src/api/utils/api.util';
 import { expect, test } from '@_src/ui/fixtures/merge.fixture';
 import { APIResponse } from '@playwright/test';
 
@@ -16,7 +14,7 @@ test.describe('Verify articles CRUD operations @crud @GAD-R08-03', () => {
     const expectedStatusCode = 401;
     const articleData = prepareArticlePayload();
     // Act
-    const response = await request.post(apiLinks.articlesUrl, {
+    const response = await request.post(apiUrls.articlesUrl, {
       data: articleData,
     });
     // Assert
@@ -31,7 +29,7 @@ test.describe('Verify articles CRUD operations @crud @GAD-R08-03', () => {
     });
     test.beforeEach('create an article', async ({ request }) => {
       articleData = prepareArticlePayload();
-      responseArticle = await request.post(apiLinks.articlesUrl, {
+      responseArticle = await request.post(apiUrls.articlesUrl, {
         headers,
         data: articleData,
       });
@@ -41,7 +39,7 @@ test.describe('Verify articles CRUD operations @crud @GAD-R08-03', () => {
       const expectedStatusCode = 200;
       await expect(async () => {
         const responseArticleCreated = await request.get(
-          `${apiLinks.articlesUrl}/${articleJson.id}`,
+          `${apiUrls.articlesUrl}/${articleJson.id}`,
         );
         expect(
           responseArticleCreated.status(),
@@ -71,7 +69,7 @@ test.describe('Verify articles CRUD operations @crud @GAD-R08-03', () => {
       const articleId = articleJson.id;
       // Act
       const responseArticleDelete = await request.delete(
-        `${apiLinks.articlesUrl}/${articleId}`,
+        `${apiUrls.articlesUrl}/${articleId}`,
         {
           headers,
         },
@@ -84,7 +82,7 @@ test.describe('Verify articles CRUD operations @crud @GAD-R08-03', () => {
       ).toBe(expectedStatusCode);
       // Assert check deleted article
       const responseArticleGet = await request.get(
-        `${apiLinks.articlesUrl}/${articleId}`,
+        `${apiUrls.articlesUrl}/${articleId}`,
       );
       const expectedDeletedArticleStatusCode = 404;
       expect(
@@ -101,7 +99,7 @@ test.describe('Verify articles CRUD operations @crud @GAD-R08-03', () => {
       const articleId = articleJson.id;
       // Act
       const responseArticleDelete = await request.delete(
-        `${apiLinks.articlesUrl}/${articleId}`,
+        `${apiUrls.articlesUrl}/${articleId}`,
       );
       // Assert
       const actualResponseStatus = responseArticleDelete.status();
@@ -111,7 +109,7 @@ test.describe('Verify articles CRUD operations @crud @GAD-R08-03', () => {
       ).toBe(expectedStatusCode);
       // Assert check not deleted article
       const responseArticleGet = await request.get(
-        `${apiLinks.articlesUrl}/${articleId}`,
+        `${apiUrls.articlesUrl}/${articleId}`,
       );
       const expectedNotDeletedArticleStatusCode = 200;
       expect(
