@@ -49,7 +49,7 @@ test.describe('Verify articles CRUD operations @crud @GAD-R08-03', () => {
       expect.soft(articleJson.title).toEqual(articleData.title);
       expect.soft(articleJson.body).toEqual(articleData.body);
     });
-    test('should delete an article with logged-in user GAD-R08-05', async ({
+    test('should delete an article with logged-in user @GAD-R08-05', async ({
       request,
     }) => {
       // Arrange
@@ -79,7 +79,7 @@ test.describe('Verify articles CRUD operations @crud @GAD-R08-03', () => {
         `expected status code ${expectedDeletedArticleStatusCode}, and received ${responseArticleGet.status()}`,
       ).toBe(expectedDeletedArticleStatusCode);
     });
-    test('should not delete an article with non logged-in user GAD-R08-05', async ({
+    test('should not delete an article with non logged-in user @GAD-R08-05', async ({
       request,
     }) => {
       // Arrange
