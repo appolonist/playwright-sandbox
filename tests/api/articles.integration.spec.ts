@@ -1,5 +1,6 @@
 import { expect, test } from '@_src/fixtures/merge.fixture';
 import {
+  apiLinks,
   getAuthorizationHeader,
   prepareArticlePayload,
 } from '@_src/utils/api.util';
@@ -10,11 +11,9 @@ test.describe('Verify articles CRUD operations @crud @GAD-R08-03', () => {
   }) => {
     // Arrange
     const expectedStatusCode = 401;
-    const articlesUrl = '/api/articles';
-
     const articleData = prepareArticlePayload();
     // Act
-    const response = await request.post(articlesUrl, {
+    const response = await request.post(apiLinks.articlesUrl, {
       data: articleData,
     });
     // Assert
@@ -24,10 +23,10 @@ test.describe('Verify articles CRUD operations @crud @GAD-R08-03', () => {
     // Arrange
     const expectedStatusCode = 201;
     const headers = await getAuthorizationHeader(request);
-    const articlesUrl = '/api/articles';
+
     // Act
     const articleData = prepareArticlePayload();
-    const responseArticle = await request.post(articlesUrl, {
+    const responseArticle = await request.post(apiLinks.articlesUrl, {
       headers,
       data: articleData,
     });

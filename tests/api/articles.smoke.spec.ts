@@ -1,14 +1,14 @@
 import { expect, test } from '@_src/fixtures/merge.fixture';
+import { apiLinks } from '@_src/utils/api.util';
 
 test.describe('Verify articles API endpoint @smoke @GAD-R08-01', () => {
   test.describe('verify each condition in separate test', () => {
     test('GET articles returns status code 200', async ({ request }) => {
       // Arrange
       const expectedStatusCode = 200;
-      const articlesUrl = '/api/articles';
 
       // Act
-      const response = await request.get(articlesUrl);
+      const response = await request.get(apiLinks.articlesUrl);
 
       // Assert
       expect(response.status()).toBe(expectedStatusCode);
@@ -18,9 +18,9 @@ test.describe('Verify articles API endpoint @smoke @GAD-R08-01', () => {
     }) => {
       // Arrange
       const expectedMinArticleCount = 1;
-      const articlesUrl = '/api/articles';
+
       // Act
-      const response = await request.get(articlesUrl);
+      const response = await request.get(apiLinks.articlesUrl);
       const responseJson = await response.json();
       // Assert
       expect(responseJson.length).toBeGreaterThanOrEqual(
@@ -39,9 +39,9 @@ test.describe('Verify articles API endpoint @smoke @GAD-R08-01', () => {
         'date',
         'image',
       ];
-      const articlesUrl = '/api/articles';
+
       // Act
-      const response = await request.get(articlesUrl);
+      const response = await request.get(apiLinks.articlesUrl);
       const responseJson = await response.json();
       const article = responseJson[0];
       // Assert
@@ -54,8 +54,8 @@ test.describe('Verify articles API endpoint @smoke @GAD-R08-01', () => {
     request,
   }) => {
     // Arrange
-    const articlesUrl = '/api/articles';
-    const response = await request.get(articlesUrl);
+
+    const response = await request.get(apiLinks.articlesUrl);
     await test.step('GET articles returns status code 200', async () => {
       const expectedStatusCode = 200;
       expect(response.status()).toBe(expectedStatusCode);
