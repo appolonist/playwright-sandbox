@@ -1,3 +1,4 @@
+import { expectGetResponseStatus } from '@_src/api/assertions/assertions.api';
 import { createArticleWithApi } from '@_src/api/factories/article-create.api.factory';
 import { getAuthorizationHeader } from '@_src/api/factories/authorization-header.api.factory';
 import { createCommentWithApi } from '@_src/api/factories/comment-create.api.factory';
@@ -91,17 +92,11 @@ test.describe('Verify comments CRUD operations @crud', () => {
       // Assert deleted comment
       const expectedStatusDeletedComment = 404;
 
-      const responseCommentDeletedGet = await request.get(
+      await expectGetResponseStatus(
+        request,
         `${apiUrls.commentsUrl}/${comment.id}`,
-        {
-          headers,
-        },
+        expectedStatusDeletedComment,
       );
-
-      expect(
-        responseCommentDeletedGet.status(),
-        `expect status code ${expectedStatusDeletedComment}, and received ${responseCommentDeletedGet.status()}`,
-      ).toBe(expectedStatusDeletedComment);
     });
 
     test('should not delete a comment with a non logged-in user @GAD-R08-06', async ({
@@ -125,15 +120,11 @@ test.describe('Verify comments CRUD operations @crud', () => {
 
       // Assert non deleted comment
       const expectedStatusNotDeletedComment = 200;
-
-      const responseCommentNotDeletedGet = await request.get(
+      await expectGetResponseStatus(
+        request,
         `${apiUrls.commentsUrl}/${comment.id}`,
+        expectedStatusNotDeletedComment,
       );
-
-      expect(
-        responseCommentNotDeletedGet.status(),
-        `expect status code ${expectedStatusNotDeletedComment}, and received ${responseCommentNotDeletedGet.status()}`,
-      ).toBe(expectedStatusNotDeletedComment);
     });
   });
 });
